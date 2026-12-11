@@ -147,7 +147,7 @@ stub 比对只比较 **stub 真正产出的字段**，录制端可额外附带 `
 
 | 项目 | 结果 |
 | --- | --- |
-| `pytest` | **111 passed**（含 17 条 parametrize 失效模式） |
+| `pytest` | **115 passed**（含 17 条 parametrize 失效模式；2026-12-11 复测，verify sha 与下行一致） |
 | `mypy --strict trace_replay` | **Success: no issues found in 10 source files** |
 | `verify --runs 3` | `sha256=50aa7357572bbc0ca3414358841615e25c4ad803796fd4591c294e354b94d193 identical=true` |
 | 两次 `run` 到不同目录 | `report.json` 两个 `sha256sum` 完全相同；`meta.json` 仅时间戳/耗时不同 |
@@ -202,7 +202,7 @@ trace-replay/
 │   ├── report.py     # 报告序列化 / 哈希 / 落盘
 │   └── cli.py        # run / verify / list-errors / list-scorers
 ├── examples/traces/  # 2 条 PASS + 5 条 fail-closed 示例
-├── tests/            # 111 个用例
+├── tests/            # 115 个用例
 ├── scripts/build_zipapp.sh  # 打包自包含 trace-replay.pyz（Release 资产）
 └── .github/workflows/ci.yml
 ```
@@ -212,7 +212,7 @@ trace-replay/
 ```bash
 python3 -m pip install -r requirements.lock   # 钉死 pytest / mypy 版本（运行期仍零依赖）
 python3 -m pip install -e . --no-deps
-python3 -m pytest -q                          # 111 passed
+python3 -m pytest -q                          # 115 passed
 python3 -m mypy --strict trace_replay
 ```
 
